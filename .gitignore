@@ -1,0 +1,5 @@
+build/
+output/*.iso
+*.log
+.DS_Store
+Thumbs.db

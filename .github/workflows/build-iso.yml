@@ -1,0 +1,38 @@
+name: Build AuraOS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'build-iso.sh'
+      - 'config/**'
+      - 'aura-customize/**'
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout AuraOS repository
+        uses: actions/checkout@v4
+
+      - name: Normalize line endings (Windows CRLF -> LF)
+        run: |
+          sed -i 's/\r$//' build-iso.sh
+          sed -i 's/\r$//' aura-customize/aura-customize.py
+          chmod +x build-iso.sh
+
+      - name: Free up disk space for ISO build
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
+          df -h
+
+      - name: Build AuraOS-1.0-amd64.iso
+        run: sudo ./build-iso.sh
+
+      - name: Upload AuraOS ISO Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AuraOS-1.0-amd64-ISO
+          path: output/AuraOS-1.0-amd64.iso
+          retention-days: 14

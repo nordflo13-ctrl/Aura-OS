@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Picom Compositor
+Exec=sh -c "picom --config \"$HOME/.config/picom/picom.conf\" -b"
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,73 @@
+/* AuraOS Spotlight Theme for Rofi */
+* {
+    bg:          rgba(28, 28, 34, 0.92);
+    bg-alt:      rgba(48, 48, 58, 0.75);
+    fg:          #F5F5F7;
+    fg-muted:    #98989F;
+    accent:      #0A84FF;
+    border-col:  rgba(255, 255, 255, 0.14);
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "Inter 12";
+}
+
+window {
+    location:         center;
+    anchor:           center;
+    width:            560px;
+    border-radius:    18px;
+    background-color: @bg;
+    border:           1px solid;
+    border-color:     @border-col;
+    padding:          14px;
+}
+
+mainbox {
+    spacing: 10px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding:          10px 14px;
+    border-radius:    12px;
+    background-color: @bg-alt;
+    spacing:          10px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+    font:       "Inter Bold 12";
+}
+
+entry {
+    placeholder:       "Spotlight-Suche...";
+    placeholder-color: @fg-muted;
+}
+
+listview {
+    lines:      6;
+    columns:    1;
+    fixed-height: false;
+    spacing:    4px;
+}
+
+element {
+    padding:       8px 12px;
+    border-radius: 10px;
+    spacing:       10px;
+}
+
+element selected {
+    background-color: @accent;
+    text-color:       #FFFFFF;
+}
+
+element-icon {
+    size: 24px;
+}
+
+element-text {
+    vertical-align: 0.5;
+}

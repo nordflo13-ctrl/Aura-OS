@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Aura Customize
+Comment=macOS-Look & iPhone-Anpassungen für AuraOS
+Exec=/usr/local/bin/aura-customize
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=theme;macos;iphone;wallpaper;dock;gaming;
