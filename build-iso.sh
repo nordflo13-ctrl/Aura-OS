@@ -16,8 +16,9 @@ OUT_DIR="${SCRIPT_DIR}/output"
 ISO_NAME="AuraOS-1.0-amd64.iso"
 
 echo "==> [1/6] Installiere Build-Werkzeuge (live-build)..."
+export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y live-build debootstrap debian-archive-keyring squashfs-tools xorriso syslinux-utils isolinux git curl
+apt-get install -y live-build debootstrap debian-archive-keyring squashfs-tools xorriso syslinux-utils isolinux git curl ca-certificates
 
 echo "==> [2/6] Bereite Build-Verzeichnis vor..."
 rm -rf "${BUILD_DIR}"
@@ -68,7 +69,8 @@ lightdm-gtk-greeter-settings
 plank
 rofi
 picom
-fonts-inter
+fonts-cantarell
+fonts-roboto
 fonts-jetbrains-mono
 python3-gi
 gir1.2-gtk-3.0
