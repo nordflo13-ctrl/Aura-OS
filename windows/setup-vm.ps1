@@ -60,7 +60,8 @@ Write-Host "Verwende ISO: $IsoFullPath" -ForegroundColor Green
 # 3. Bestehende VM prüfen
 $existingVms = & $vboxManage list vms
 if ($existingVms -match "`"$VmName`"") {
-    Write-Host "Eine VM namens '$VmName' existiert bereits. Starte sie..." -ForegroundColor Yellow
+    Write-Host "VM '$VmName' existiert bereits. Lege ISO ein und starte..." -ForegroundColor Green
+    & $vboxManage storageattach $VmName --storagectl "IDE Controller" --port 0 --device 0 --type dvddrive --medium $IsoFullPath
     & $vboxManage startvm $VmName --type gui
     exit 0
 }
