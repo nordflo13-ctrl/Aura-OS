@@ -21,6 +21,8 @@ jobs:
         run: |
           sed -i 's/\r$//' build-iso.sh
           sed -i 's/\r$//' aura-customize/aura-customize.py
+          sed -i 's/\r$//' aura-customize/aura-widgets.py
+          sed -i 's/\r$//' aura-customize/aura-apply-desktop.sh
           chmod +x build-iso.sh
 
       - name: Free up disk space for ISO build

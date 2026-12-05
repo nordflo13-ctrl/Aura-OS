@@ -73,8 +73,12 @@ fonts-cantarell
 fonts-roboto
 fonts-jetbrains-mono
 python3-gi
+python3-cairo
 gir1.2-gtk-3.0
 gtk2-engines-murrine
+gnome-themes-extra
+libxml2-utils
+librsvg2-bin
 sassc
 curl
 git
@@ -112,13 +116,19 @@ mkdir -p config/includes.chroot/usr/share/applications
 mkdir -p config/includes.chroot/etc/lightdm
 mkdir -p config/includes.chroot/etc/dconf/db/local.d
 mkdir -p config/includes.chroot/etc/dconf/profile
+mkdir -p config/includes.chroot/usr/share/plank/themes/AuraGlass
 
 cp -r "${SCRIPT_DIR}/config/skel/." config/includes.chroot/etc/skel/
 cp -r "${SCRIPT_DIR}/config/wallpapers/." config/includes.chroot/usr/share/backgrounds/auraos/
 cp "${SCRIPT_DIR}/config/system/lightdm-gtk-greeter.conf" config/includes.chroot/etc/lightdm/lightdm-gtk-greeter.conf
+cp "${SCRIPT_DIR}/config/system/plank-themes/AuraGlass/dock.theme" config/includes.chroot/usr/share/plank/themes/AuraGlass/dock.theme
 
 cp "${SCRIPT_DIR}/aura-customize/aura-customize.py" config/includes.chroot/usr/local/bin/aura-customize
+cp "${SCRIPT_DIR}/aura-customize/aura-widgets.py" config/includes.chroot/usr/local/bin/aura-widgets
+cp "${SCRIPT_DIR}/aura-customize/aura-apply-desktop.sh" config/includes.chroot/usr/local/bin/aura-apply-desktop
 chmod +x config/includes.chroot/usr/local/bin/aura-customize
+chmod +x config/includes.chroot/usr/local/bin/aura-widgets
+chmod +x config/includes.chroot/usr/local/bin/aura-apply-desktop
 cp "${SCRIPT_DIR}/aura-customize/aura-customize.desktop" config/includes.chroot/usr/share/applications/aura-customize.desktop
 
 # Standard-Plank-Dock-Icons (macOS-Dock)
@@ -156,12 +166,12 @@ EOF
 
 cat <<'EOF' > config/includes.chroot/etc/dconf/db/local.d/01-auraos-plank
 [net/launchpad/plank/docks/dock1]
-icon-size=42
+icon-size=44
 zoom-enabled=true
 zoom-percent=135
 hide-mode='none'
 position='bottom'
-theme='Transparent'
+theme='AuraGlass'
 dock-items=['thunar.dockitem', 'firefox-esr.dockitem', 'steam.dockitem', 'discord.dockitem', 'aura-customize.dockitem', 'xfce4-terminal.dockitem']
 EOF
 
@@ -192,28 +202,37 @@ git clone --depth=1 https://github.com/vinceliuice/WhiteSur-icon-theme.git /tmp/
 /tmp/WhiteSur-icon-theme/install.sh -d /usr/share/icons || true
 rm -rf /tmp/WhiteSur-icon-theme
 
-echo "[AuraOS Hook] Setze Standard-Hintergrund & aktualisiere dconf..."
+echo "[AuraOS Hook] Setze Standard-Hintergrund (Aura Silk), verstecke Desktop-Icons & aktualisiere dconf..."
 mkdir -p /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
 cat <<'XML' > /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
 <?xml version="1.0" encoding="UTF-8"?>
 <channel name="xfce4-desktop" version="1.0">
+  <property name="desktop-icons" type="empty">
+    <property name="style" type="int" value="0"/>
+  </property>
   <property name="backdrop" type="empty">
     <property name="screen0" type="empty">
       <property name="monitor0" type="empty">
         <property name="workspace0" type="empty">
-          <property name="last-image" type="string" value="/usr/share/backgrounds/auraos/aura-dark.svg"/>
+          <property name="last-image" type="string" value="/usr/share/backgrounds/auraos/aura-silk.jpg"/>
           <property name="image-style" type="int" value="5"/>
         </property>
       </property>
       <property name="monitorVirtual1" type="empty">
         <property name="workspace0" type="empty">
-          <property name="last-image" type="string" value="/usr/share/backgrounds/auraos/aura-dark.svg"/>
+          <property name="last-image" type="string" value="/usr/share/backgrounds/auraos/aura-silk.jpg"/>
+          <property name="image-style" type="int" value="5"/>
+        </property>
+      </property>
+      <property name="monitorVirtual-1" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/auraos/aura-silk.jpg"/>
           <property name="image-style" type="int" value="5"/>
         </property>
       </property>
       <property name="monitorVGA-1" type="empty">
         <property name="workspace0" type="empty">
-          <property name="last-image" type="string" value="/usr/share/backgrounds/auraos/aura-dark.svg"/>
+          <property name="last-image" type="string" value="/usr/share/backgrounds/auraos/aura-silk.jpg"/>
           <property name="image-style" type="int" value="5"/>
         </property>
       </property>

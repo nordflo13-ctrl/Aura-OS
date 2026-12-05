@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=AuraOS Desktop Polish
+Exec=/usr/local/bin/aura-apply-desktop
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true

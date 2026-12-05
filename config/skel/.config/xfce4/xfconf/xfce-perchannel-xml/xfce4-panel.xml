@@ -9,13 +9,13 @@
       <property name="length" type="uint" value="100"/>
       <property name="position-locked" type="bool" value="true"/>
       <property name="icon-size" type="uint" value="16"/>
-      <property name="size" type="uint" value="28"/>
+      <property name="size" type="uint" value="24"/>
       <property name="background-style" type="uint" value="1"/>
       <property name="background-rgba" type="array">
-        <value type="double" value="0.09"/>
-        <value type="double" value="0.09"/>
-        <value type="double" value="0.11"/>
-        <value type="double" value="0.78"/>
+        <value type="double" value="0.08"/>
+        <value type="double" value="0.08"/>
+        <value type="double" value="0.10"/>
+        <value type="double" value="0.52"/>
       </property>
       <property name="plugin-ids" type="array">
         <value type="int" value="1"/>
@@ -55,7 +55,7 @@
     <property name="plugin-8" type="string" value="clock">
       <property name="digital-layout" type="uint" value="3"/>
       <property name="digital-time-format" type="string" value="%a %d. %b  %H:%M"/>
-      <property name="digital-time-font" type="string" value="Inter Medium 10"/>
+      <property name="digital-time-font" type="string" value="Cantarell Medium 9"/>
     </property>
     <property name="plugin-9" type="string" value="launcher">
       <property name="items" type="array">

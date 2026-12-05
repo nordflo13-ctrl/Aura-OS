@@ -147,6 +147,7 @@ class AuraCustomizeWindow(Gtk.Window):
         wp_card = self.make_card("Hintergrundbild & Lockscreen")
         wp_row = Gtk.Box(spacing=8)
         presets = [
+            ("Aura Silk (Clean)", os.path.join(WALLPAPER_DIR, "aura-silk.jpg")),
             ("Aura Dark", os.path.join(WALLPAPER_DIR, "aura-dark.svg")),
             ("Aura Light", os.path.join(WALLPAPER_DIR, "aura-light.svg")),
             ("Aura Sunset", os.path.join(WALLPAPER_DIR, "aura-sunset.svg")),
@@ -217,6 +218,15 @@ class AuraCustomizeWindow(Gtk.Window):
         fx_row.pack_start(fx_lbl, True, True, 0)
         fx_row.pack_end(fx_switch, False, False, 0)
         fx_card.pack_start(fx_row, False, False, 0)
+
+        w_row = Gtk.Box(spacing=10)
+        w_lbl = Gtk.Label(label="Homescreen-Widgets (Kalender, Uhr & Status)", xalign=0)
+        w_switch = Gtk.Switch()
+        w_switch.set_active(bool(get_cmd_output("pgrep -f aura-widgets")))
+        w_switch.connect("state-set", self.on_widgets_toggled)
+        w_row.pack_start(w_lbl, True, True, 0)
+        w_row.pack_end(w_switch, False, False, 0)
+        fx_card.pack_start(w_row, False, False, 0)
         box.pack_start(fx_card, False, False, 0)
 
         return box
@@ -344,6 +354,12 @@ class AuraCustomizeWindow(Gtk.Window):
             run_cmd('picom --config "$HOME/.config/picom/picom.conf" -b')
         else:
             run_cmd("pkill -x picom")
+
+    def on_widgets_toggled(self, _switch, state):
+        if state:
+            subprocess.Popen(["/usr/local/bin/aura-widgets"])
+        else:
+            run_cmd("pkill -f aura-widgets")
 
     def on_dnd_toggled(self, _switch, state):
         run_cmd(f"xfconf-query -c xfce4-notifyd -p /do-not-disturb -n -t bool -s {'true' if state else 'false'}")

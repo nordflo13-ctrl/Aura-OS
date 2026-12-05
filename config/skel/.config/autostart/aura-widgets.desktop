@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=AuraOS Desktop Widgets
+Exec=/usr/local/bin/aura-widgets
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
